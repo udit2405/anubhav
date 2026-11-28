@@ -43,7 +43,7 @@ Why I want to be a helper: ${f.why || "-"}
 Confirmed: willing to submit ID + address proof + police verification; attend interview and training; behave respectfully, never ask elders for money or gifts.`;
   if (done) return (
     <div id="hf-top" className="space-y-6" role="status">
-      <div className="rounded-xl bg-green-50 border border-green-300 p-6"><h2 className="text-2xl font-bold">Thank you, {f.name.split(" ")[0]}! {LEADS_URL ? "Application received." : "Send your application to us."}</h2><p className="mt-2 text-lg text-slate-700">Tap WhatsApp or email. Our team will call you to schedule a short interview and explain the verification steps. You start taking bookings only after verification.</p></div>
+      <div className="rounded-xl bg-green-50 border border-green-300 p-6"><h2 className="text-xl font-bold">Thank you, {f.name.split(" ")[0]}! {LEADS_URL ? "Application received." : "Send your application to us."}</h2><p className="mt-2 text-lg text-slate-700">Tap WhatsApp or email. Our team will call you to schedule a short interview and explain the verification steps. You start taking bookings only after verification.</p></div>
       <SendButtons subject={`Saathi helper application: ${f.name}`} body={body} filename="anubhav-saathi-helper" />
       <details className="card p-5"><summary className="font-semibold cursor-pointer">Preview what will be sent</summary><pre className="mt-3 whitespace-pre-wrap text-sm">{body}</pre></details>
       <button className="btn-outline" onClick={() => setDone(false)}>← Edit my application</button>

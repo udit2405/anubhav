@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Faq } from "@/components/Interactive";
 import { Disclaimer, PageHeader } from "@/components/ui";
 import { prettyPhone, telLink } from "@/lib/contact";
+import { Icon } from "@/components/Icons";
 export const metadata: Metadata = { title: "How It Works", description: "How to list your experience on Anubhav, free." };
 const A = [
-  ["📝", "Register for free", "Fill in a simple form and send it to us on WhatsApp or email, or request a call and we will fill it with you. No payment is ever needed to join.", "About 10 minutes"],
-  ["💼", "Add your career details", "Your department (with smart search), designation, years of service and specialisations. Choose whether you offer free guidance, paid work, or both.", "Included in the form"],
-  ["✅", "Get verified (optional)", "Send your retirement proof and our team checks it. Verified profiles get a badge that builds trust.", "Checked within 2 working days"],
-  ["🔎", "Be found, and you decide", "We publish your profile. When people look for your skills, they ask for you through Anubhav, and you choose whether to reply and whether it is free or paid.", "You stay in control"],
+  ["form", "Register for free", "Fill in a simple form and send it to us on WhatsApp or email, or request a call and we will fill it with you. No payment is ever needed to join.", "About 10 minutes"],
+  ["briefcase", "Add your career details", "Your department (with smart search), designation, years of service and specialisations. Choose whether you offer free guidance, paid work, or both.", "Included in the form"],
+  ["badge", "Get verified (optional)", "Send your retirement proof and our team checks it. Verified profiles get a badge that builds trust.", "Checked within 2 working days"],
+  ["search", "Be found, and you decide", "We publish your profile. When people look for your skills, they ask for you through Anubhav, and you choose whether to reply and whether it is free or paid.", "You stay in control"],
 ];
 const faq = [
   ["Is it free for retired professionals?", "Yes. Registration and a basic profile are free, always. Optional paid extras (like a featured listing) may be offered later."],
@@ -19,23 +20,23 @@ const faq = [
 ];
 export default function Page() {
   return (<>
-    <PageHeader eyebrow="Simple and free" title="How It Works" sub="Four easy steps to list your experience on Anubhav." icon="🧭" />
-    <div className="container-x py-12 grid lg:grid-cols-[1.5fr_1fr] gap-10 items-start">
+    <PageHeader eyebrow="Simple and free" title="How It Works" sub="Four easy steps to list your experience on Anubhav." icon="compass" />
+    <div className="container-x section grid lg:grid-cols-[1.5fr_1fr] gap-12 items-start">
       <ol className="relative space-y-6">
-        <div className="absolute left-[27px] top-6 bottom-6 w-0.5 bg-navy-200" aria-hidden />
+        <div className="absolute left-[27px] top-6 bottom-6 w-px bg-line" aria-hidden />
         {A.map(([i, h, d, t], k) => (
           <li key={h} className="relative flex gap-5">
-            <span className="relative z-10 h-14 w-14 shrink-0 rounded-full bg-navy-800 text-white font-serif text-2xl font-bold flex items-center justify-center border-4 border-cream" aria-hidden>{k + 1}</span>
-            <div className="card p-6 flex-1"><div className="flex items-center gap-3"><span className="text-3xl" aria-hidden>{i}</span><h2 className="text-2xl">{h}</h2></div><p className="mt-3 text-lg text-slate-700">{d}</p><p className="mt-3 inline-block rounded-md bg-gold-100 px-3 py-1 text-base font-bold text-saffron-700">{t}</p></div>
+            <span className="relative z-10 h-14 w-14 shrink-0 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center ring-8 ring-cream" aria-hidden><Icon name={i} className="h-6 w-6" /></span>
+            <div className="card p-7 flex-1"><p className="font-serif text-sm font-semibold text-slate-400 tracking-wider">STEP {String(k + 1).padStart(2, "0")}</p><h2 className="mt-1.5 text-2xl">{h}</h2><p className="mt-3 text-slate-600 leading-relaxed">{d}</p><p className="mt-4 inline-flex items-center gap-2 rounded-md bg-cream border border-line px-3 py-1 text-sm font-semibold text-navy-800"><Icon name="clock" className="h-3.5 w-3.5" />{t}</p></div>
           </li>
         ))}
       </ol>
       <aside className="space-y-5 lg:sticky lg:top-32">
-        <div className="card bg-gold-50 p-6"><h2 className="text-2xl">Ready to start?</h2><p className="mt-2 text-lg text-slate-700">It is free and takes about 10 minutes.</p><Link href="/register" className="btn-gold mt-4 w-full">List my expertise</Link></div>
-        <div className="card p-6"><h2 className="text-xl">Prefer to talk?</h2><p className="mt-2 text-lg text-slate-700">Call us and we will fill in the form with you.</p><a href={telLink} className="btn-primary mt-4 w-full">📞 {prettyPhone()}</a></div>
-        <div className="card bg-mint-100 p-6"><h2 className="text-xl">Need help at home?</h2><p className="mt-2 text-lg text-slate-700">Verified young helpers for hospital visits, errands and phone lessons.</p><Link href="/saathi" className="btn-outline mt-4 w-full">Explore Saathi</Link></div>
+        <div className="rounded-xl bg-navy-800 text-white p-7"><h2 className="text-2xl !text-white">Ready to start?</h2><p className="mt-2 text-navy-100">It is free and takes about 10 minutes.</p><Link href="/register" className="btn-gold mt-5 w-full">List my expertise <Icon name="arrow" className="h-4 w-4" /></Link></div>
+        <div className="card p-6"><h2 className="text-xl">Prefer to talk?</h2><p className="mt-2 text-slate-600">Call us and we will fill in the form with you.</p><a href={telLink} className="btn-primary mt-4 w-full"><Icon name="phone" className="h-4 w-4" /> {prettyPhone()}</a></div>
+        <div className="card p-6"><h2 className="text-xl">Need help at home?</h2><p className="mt-2 text-slate-600">Verified young helpers for hospital visits, errands and phone lessons.</p><Link href="/saathi" className="btn-outline mt-4 w-full">Explore Saathi</Link></div>
       </aside>
     </div>
-    <section className="bg-white border-y border-navy-200"><div className="container-x py-12 max-w-3xl"><h2 className="text-3xl">Common questions</h2><div className="mt-6"><Faq items={faq} /></div><Disclaimer className="mt-8" /></div></section>
+    <section className="section bg-white border-y border-line"><div className="container-x grid lg:grid-cols-[0.8fr_1.4fr] gap-12"><div><p className="eyebrow">Good to know</p><h2 className="mt-3 h-section">Common questions</h2></div><div><Faq items={faq} /><Disclaimer className="mt-8" /></div></div></section>
   </>);
 }

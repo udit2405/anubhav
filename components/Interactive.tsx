@@ -95,10 +95,10 @@ export function FieldExplorer() {
 
 /* ---------- Step guide */
 export const STEPS = [
-  { h: "Fill a simple form", d: "Tell us about your career: department, designation, years of service and what you can help with.", t: "About 10 minutes", icon: "📝" },
-  { h: "Send it on WhatsApp or email", d: "One tap sends your details to our team. No app to install, no password to remember.", t: "One tap", icon: "📲" },
-  { h: "We publish your profile", d: "We check your details and publish your profile page. Send your retirement proof to earn a Verified badge.", t: "Within 2 working days", icon: "✅" },
-  { h: "Get enquiries and earn", d: "Businesses and individuals ask for you. We pass on each request and you decide whether to take it.", t: "Your choice, always", icon: "🤝" },
+  { h: "Fill a simple form", d: "Tell us about your career: department, designation, years of service and what you can help with.", t: "About 10 minutes", icon: "form" },
+  { h: "Send it on WhatsApp or email", d: "One tap sends your details to our team. No app to install, no password to remember.", t: "One tap", icon: "send" },
+  { h: "We publish your profile", d: "We check your details and publish your profile page. Send your retirement proof to earn a Verified badge.", t: "Within 2 working days", icon: "shieldCheck" },
+  { h: "Get enquiries and earn", d: "Businesses and individuals ask for you. We pass on each request and you decide whether to take it.", t: "Your choice, always", icon: "users" },
 ];
 export function StepGuide({ steps = STEPS, cta = { href: "/register", label: "Start now" } }: { steps?: typeof STEPS; cta?: { href: string; label: string } }) {
   const [i, setI] = useState(0); const s = steps[i];
@@ -115,7 +115,7 @@ export function StepGuide({ steps = STEPS, cta = { href: "/register", label: "St
         ))}
       </ol>
       <div key={i} className="fade-in mt-8 card p-7 sm:p-9 grid sm:grid-cols-[auto_1fr_auto] gap-6 items-center">
-        <span className="text-5xl" aria-hidden>{s.icon}</span>
+        <span className="icon-tile h-14 w-14"><Icon name={s.icon} className="h-7 w-7" /></span>
         <div><p className="text-sm font-semibold text-saffron-600 uppercase tracking-wide">Step {i + 1} · {s.t}</p><h3 className="text-2xl font-bold mt-1">{s.h}</h3><p className="text-lg text-slate-700 mt-2">{s.d}</p></div>
         <div className="flex sm:flex-col gap-2">
           <button className="btn-outline btn-sm" onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0}>← Back</button>

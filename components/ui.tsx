@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import Link from "next/link";
 import { BASE } from "@/lib/base";
 import type { Professional } from "@/lib/types";
+import { Icon } from "./Icons";
 
 export const inr = (n: number | null | undefined) => (n == null ? "" : "₹" + n.toLocaleString("en-IN"));
 export const initials = (n: string) => n.replace(/^(Dr\.|Prof\.|Col\.|Justice)\s*/i, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -71,15 +72,15 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 }
 export function PageHeader({ title, sub, eyebrow, icon }: { title: string; sub?: string; eyebrow?: string; icon?: string }) {
   return (
-    <div className="bg-navy-50 border-b border-navy-200">
-      <div className="container-x py-9 sm:py-12 flex items-center justify-between gap-8">
+    <div className="relative bg-cream border-b border-line overflow-hidden">
+      <div className="absolute inset-0 grid-lines" aria-hidden />
+      <div className="relative container-x py-12 sm:py-16 flex items-end justify-between gap-8">
         <div className="max-w-3xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h1 className="mt-1 text-3xl sm:text-4xl">{title}</h1>
-          <div className="mt-3 h-1 w-14 rounded bg-saffron-600" aria-hidden />
-          {sub && <p className="mt-4 text-sm sm:text-base text-slate-700">{sub}</p>}
+          <h1 className="mt-3 text-[2.2rem] sm:text-5xl leading-[1.08]">{title}</h1>
+          {sub && <p className="mt-4 text-lg text-slate-600 leading-relaxed max-w-2xl">{sub}</p>}
         </div>
-        {icon && <div className="hidden md:flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-white border border-navy-200 text-6xl shadow-hard" aria-hidden>{icon}</div>}
+        {icon && <span className="hidden md:flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-gold-300"><Icon name={icon} className="h-9 w-9" strokeWidth={1.5} /></span>}
       </div>
     </div>
   );

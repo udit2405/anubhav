@@ -5,6 +5,7 @@ import { Field, CheckGroup } from "./ui";
 import { SendButtons } from "./Send";
 import { LEADS_URL, submitLead } from "@/lib/leads";
 import { HELPER_LANGS, LAUNCH_CITIES, NEEDS, PLATFORM_FEE_PCT, SERVICES, inr } from "@/lib/saathi";
+import { Icon } from "./Icons";
 
 const STEPS = ["Service", "Who needs help", "When & where", "Review & send"];
 const today = () => new Date().toISOString().slice(0, 10);
@@ -51,7 +52,7 @@ Elder's phone: ${f.elderPhone || (f.who === "self" ? f.phone : "-")}`, [chosen, 
 
   if (done) return (
     <div id="bk-top" className="space-y-6" role="status">
-      <div className="rounded-xl bg-green-50 border border-green-300 p-6"><h2 className="text-2xl font-bold">{LEADS_URL ? "Booking request received!" : "One last step: send your booking to us"}</h2><p className="mt-2 text-lg text-slate-700">Tap WhatsApp (fastest) or email. We will reply within a few hours to confirm your helper, their details and how to pay. Your booking is <strong>not confirmed until we reply</strong>.</p></div>
+      <div className="rounded-xl bg-green-50 border border-green-300 p-6"><h2 className="text-xl font-bold">{LEADS_URL ? "Booking request received!" : "One last step: send your booking to us"}</h2><p className="mt-2 text-lg text-slate-700">Tap WhatsApp (fastest) or email. We will reply within a few hours to confirm your helper, their details and how to pay. Your booking is <strong>not confirmed until we reply</strong>.</p></div>
       <SendButtons subject={`Saathi booking: ${f.name}`} body={body} filename="anubhav-saathi-booking" />
       <details className="card p-5"><summary className="font-semibold cursor-pointer">Preview what will be sent</summary><pre className="mt-3 whitespace-pre-wrap text-sm">{body}</pre></details>
       <button className="btn-outline" onClick={() => setDone(false)}>← Change my booking</button>
@@ -64,20 +65,20 @@ Elder's phone: ${f.elderPhone || (f.who === "self" ? f.phone : "-")}`, [chosen, 
         <nav aria-label="Progress" className="mb-8"><ol className="flex flex-wrap gap-2">{STEPS.map((l, i) => <li key={l}><button type="button" disabled={i > step} onClick={() => i < step && go(i)} aria-current={i === step ? "step" : undefined} className={`rounded-full px-4 min-h-[44px] text-sm font-semibold border ${i === step ? "bg-navy-800 text-white border-navy-800" : i < step ? "bg-navy-50 text-navy-800 border-navy-200" : "bg-white text-slate-500 border-slate-300"}`}>{i + 1}. {l}</button></li>)}</ol></nav>
         <div className="space-y-6">
           {step === 0 && (<>
-            <h2 className="text-2xl font-bold">What help is needed?</h2>
+            <h2 className="text-xl font-bold">What help is needed?</h2>
             <p className="text-slate-600">Choose one or more. You can change the time needed.</p>
             {E("services") && <p role="alert" className="text-red-700 font-medium">{E("services")}</p>}
             <div className="space-y-3">{SERVICES.map((s) => { const on = sel[s.id] != null; return (
-              <div key={s.id} className={`rounded-xl border-2 p-4 transition-colors ${on ? "border-navy-800 bg-navy-50" : "border-slate-200 bg-white"}`}>
+              <div key={s.id} className={`rounded-xl border p-4 transition-colors ${on ? "border-navy-800 bg-navy-50" : "border-line bg-white"}`}>
                 <label className="flex gap-4 items-start cursor-pointer"><input type="checkbox" className="h-6 w-6 mt-1 accent-[#123C2D]" checked={on} onChange={() => toggle(s.id)} />
-                  <span className="flex-1"><span className="text-xl font-bold">{s.icon} {s.name}</span><span className="block text-slate-700">{s.short}</span><span className="block text-sm font-semibold text-saffron-600 mt-1">{s.priceLabel}</span></span></label>
+                  <span className="flex-1"><span className="flex items-center gap-2.5 text-lg font-semibold"><Icon name={s.icon} className="h-5 w-5 text-navy-700" />{s.name}</span><span className="block text-slate-700">{s.short}</span><span className="block text-sm font-semibold text-saffron-600 mt-1">{s.priceLabel}</span></span></label>
                 {on && <div className="mt-3 pl-10 flex flex-wrap items-center gap-3"><span className="font-semibold">How many {s.unitPlural}?</span>
                   <div className="flex items-center gap-2"><button type="button" aria-label="Fewer" className="btn-outline btn-sm !px-4" onClick={() => bump(s.id, -1)}>−</button><span className="w-10 text-center font-serif text-2xl font-bold" aria-live="polite">{sel[s.id]}</span><button type="button" aria-label="More" className="btn-outline btn-sm !px-4" onClick={() => bump(s.id, 1)}>+</button></div>
                   <span className="font-bold text-navy-800">{inr(s.price(sel[s.id]))}</span>{s.extras && <span className="text-sm text-slate-600 w-full">{s.extras}</span>}</div>}
               </div>); })}</div>
           </>)}
           {step === 1 && (<>
-            <h2 className="text-2xl font-bold">Who needs help?</h2>
+            <h2 className="text-xl font-bold">Who needs help?</h2>
             <div role="radiogroup" aria-label="Who is booking" className="grid sm:grid-cols-2 gap-3">{([["family", "I am booking for a parent or relative"], ["self", "I am booking for myself"]] as const).map(([v, l]) => <label key={v} className={`flex items-center gap-3 rounded-xl border-2 px-4 min-h-[56px] cursor-pointer ${f.who === v ? "border-navy-800 bg-navy-50" : "border-slate-300"}`}><input type="radio" className="h-5 w-5 accent-[#123C2D]" checked={f.who === v} onChange={() => set("who", v)} />{l}</label>)}</div>
             <div className="grid sm:grid-cols-2 gap-6">
               <Field label="Name of the person who needs help" required error={E("name")} htmlFor="b-name"><input id="b-name" className="input" value={f.name} onChange={(e) => set("name", e.target.value)} /></Field>
@@ -92,7 +93,7 @@ Elder's phone: ${f.elderPhone || (f.who === "self" ? f.phone : "-")}`, [chosen, 
             </div>
           </>)}
           {step === 2 && (<>
-            <h2 className="text-2xl font-bold">When and where?</h2>
+            <h2 className="text-xl font-bold">When and where?</h2>
             <div className="grid sm:grid-cols-2 gap-6">
               <Field label="Date" required error={E("date")} htmlFor="b-date"><input id="b-date" type="date" min={today()} className="input" value={f.date} disabled={f.flexible} onChange={(e) => set("date", e.target.value)} /></Field>
               <Field label="Preferred time" htmlFor="b-time"><input id="b-time" type="time" className="input" value={f.time} onChange={(e) => set("time", e.target.value)} /></Field>
@@ -109,7 +110,7 @@ Elder's phone: ${f.elderPhone || (f.who === "self" ? f.phone : "-")}`, [chosen, 
               </div></div>
           </>)}
           {step === 3 && (<>
-            <h2 className="text-2xl font-bold">Review your booking</h2>
+            <h2 className="text-xl font-bold">Review your booking</h2>
             <dl className="card p-5 grid sm:grid-cols-2 gap-3">{[["Person", `${f.name}${f.age ? ", " + f.age : ""}`], ["Place", `${f.area}, ${f.city}`], ["When", f.flexible ? "Flexible" : `${f.date}${f.time ? " at " + f.time : ""}`], ["Booked by", `${f.bookerName} · ${f.phone}`], ["Helper preference", `${f.gender}, ${f.lang}`], ["Special needs", f.needs.join(", ") || "None"]].map(([a, b]) => <div key={a}><dt className="text-sm text-slate-600">{a}</dt><dd className="font-semibold">{b}</dd></div>)}</dl>
             {E("consent") && <p role="alert" className="text-red-700 font-medium">{E("consent")}</p>}
             <label className="flex gap-3 items-start"><input type="checkbox" className="h-5 w-5 mt-1 accent-[#123C2D]" checked={f.consent} onChange={(e) => set("consent", e.target.checked)} /><span>I understand helpers are verified part-time helpers, not doctors or nurses. In an emergency I will call 112 / 108. I agree to share these details with Anubhav to arrange the booking.</span></label>
@@ -121,9 +122,9 @@ Elder's phone: ${f.elderPhone || (f.who === "self" ? f.phone : "-")}`, [chosen, 
         </div>
       </div>
 
-      <aside className="lg:sticky lg:top-28 card p-5 border-t-4 border-t-gold-500 order-first lg:order-none">
+      <aside className="lg:sticky lg:top-28 card p-6 order-first lg:order-none">
         <h3 className="text-lg font-bold">Your booking</h3>
-        {chosen.length === 0 ? <p className="text-slate-600 mt-2">Choose a service to see the price.</p> : <ul className="mt-3 space-y-2">{chosen.map((s) => <li key={s.id} className="flex justify-between gap-3"><span>{s.icon} {s.name}<span className="block text-sm text-slate-600">{sel[s.id]} {sel[s.id] === 1 ? s.unit : s.unitPlural}</span></span><strong>{inr(s.price(sel[s.id]))}</strong></li>)}</ul>}
+        {chosen.length === 0 ? <p className="text-slate-600 mt-2">Choose a service to see the price.</p> : <ul className="mt-3 space-y-2">{chosen.map((s) => <li key={s.id} className="flex justify-between gap-3"><span>{s.name}<span className="block text-sm text-slate-600">{sel[s.id]} {sel[s.id] === 1 ? s.unit : s.unitPlural}</span></span><strong>{inr(s.price(sel[s.id]))}</strong></li>)}</ul>}
         <div className="mt-4 border-t border-slate-200 pt-3 flex justify-between items-baseline"><span className="font-semibold">Estimated total</span><span className="font-serif text-3xl font-bold text-navy-800 tabular-nums" aria-live="polite">{inr(total)}</span></div>
         <p className="text-sm text-slate-600 mt-2">Includes our platform fee. Cab fare, medical bills and items bought are extra at actuals. No payment is taken on this website.</p>
       </aside>
