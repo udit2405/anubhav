@@ -11,8 +11,8 @@ import { Icon } from "./Icons";
 
 export function Header() {
   const { t } = useApp(); const path = usePathname(); const [open, setOpen] = useState(false);
-  const links = [["/register", "List Your Expertise"], ["/saathi", "Help at Home"], ["/how-it-works", "How It Works"], ["/contact", "Contact"]];
-  const active = (h: string) => path === h || path === h + "/" || (h !== "/" && path.startsWith(h + "/"));
+  const links = [["/register", "List Your Expertise"], ["/saathi", "Help at Home"], ["/saathi/helper", "Become a Helper"], ["/how-it-works", "How It Works"], ["/contact", "Contact"]];
+  const active = (h: string) => path === h || path === h + "/" || (h !== "/" && path.startsWith(h + "/") && !(h === "/saathi" && path.startsWith("/saathi/helper")));
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white p-3 z-50">Skip to content</a>
@@ -29,9 +29,9 @@ export function Header() {
           <img src={BASE + "/brand/logo-horizontal.png"} alt="Anubhav: Experience Never Retires." width={1049} height={225} className="h-10 sm:h-[3.3rem] w-auto" />
         </Link>
         <nav className="hidden xl:flex items-center gap-1" aria-label="Main">
-          {links.map(([h, l]) => <Link key={h} href={h} aria-current={active(h) ? "page" : undefined} className={`relative px-3.5 py-2 text-[15px] font-medium whitespace-nowrap transition-colors ${active(h) ? "text-navy-900 after:absolute after:left-3.5 after:right-3.5 after:-bottom-[17px] after:h-0.5 after:bg-gold-500" : "text-slate-600 hover:text-navy-900"}`}>{l}</Link>)}
+          {links.filter(([h]) => h !== "/register").map(([h, l]) => <Link key={h} href={h} aria-current={active(h) ? "page" : undefined} className={`relative px-2.5 py-2 text-[14px] font-medium whitespace-nowrap transition-colors ${active(h) ? "text-navy-900 after:absolute after:left-2.5 after:right-2.5 after:-bottom-[17px] after:h-0.5 after:bg-gold-500" : "text-slate-600 hover:text-navy-900"}`}>{l}</Link>)}
         </nav>
-        <div className="hidden xl:flex items-center gap-3"><LangSelect /><Link href="/register" className="btn-primary !min-h-[42px] !px-5 !text-sm">List your expertise</Link></div>
+        <div className="hidden xl:flex items-center gap-3"><LangSelect /><Link href="/register" className="btn-primary !min-h-[42px] !px-4 !text-sm whitespace-nowrap">List your expertise</Link></div>
         <div className="xl:hidden flex items-center gap-2 shrink-0"><span className="hidden sm:block"><LangSelect /></span><button className="btn-outline btn-sm !px-4 !min-h-[40px]" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button></div>
       </div>
       {open && (
@@ -63,7 +63,7 @@ export function Footer() {
         <div className="md:col-span-2">{/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={BASE + "/brand/logo-horizontal-light.png"} alt="Anubhav: Experience Never Retires." width={1049} height={225} className="h-14 w-auto" /><p className="mt-4 max-w-sm text-navy-200 leading-relaxed">A platform built for India’s retired: share your experience and get help at home.</p>
           <a href={telLink} className="inline-flex items-center gap-2 mt-5 text-white font-semibold text-lg hover:text-gold-300"><Icon name="phone" className="h-4 w-4 text-gold-300" />{prettyPhone()}</a></div>
-        <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 mb-4">Explore</p><ul className="space-y-2.5"><li><Link href="/register" className="hover:text-white">List Your Expertise</Link></li><li><Link href="/saathi" className="hover:text-white">Help at Home (Saathi)</Link></li></ul></div>
+        <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 mb-4">Explore</p><ul className="space-y-2.5"><li><Link href="/register" className="hover:text-white">List Your Expertise</Link></li><li><Link href="/saathi" className="hover:text-white">Help at Home (Saathi)</Link></li><li><Link href="/saathi/helper" className="hover:text-white">Become a Helper (18+)</Link></li></ul></div>
         <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300 mb-4">Company</p><ul className="space-y-2.5"><li><Link href="/about" className="hover:text-white">About Us</Link></li><li><Link href="/contact" className="hover:text-white">Contact Us</Link></li><li><Link href="/how-it-works" className="hover:text-white">How It Works</Link></li><li><Link href="/privacy" className="hover:text-white">Privacy & Terms</Link></li></ul></div>
       </div>
       <div className="border-t border-white/10"><div className="container-x py-6 text-[13px] text-navy-300 space-y-3"><p className="max-w-4xl">{DISCLAIMER}</p><p>© 2026 Anubhav. Experience never retires.</p></div></div>

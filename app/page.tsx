@@ -13,6 +13,7 @@ const trust = [
 const ways = [
   { icon: "briefcase", tag: "For retired professionals", h: "Share your expertise", d: "Advise businesses, mentor young people or guide your community. Set your own fees and hours, or help for free.", pts: ["Consulting and advisory work", "Mentoring and training", "One-time or ongoing projects"], cta: "List my expertise", href: "/register", dark: false },
   { icon: "home", tag: "Anubhav Saathi · Now in Jaipur", h: "Help at home", d: "Verified young helpers for hospital visits, errands, phone lessons and company. Families can book for their parents from anywhere.", pts: ["Background-checked helpers", "Clear prices, shared before booking", "Book by phone or WhatsApp"], cta: "Explore Saathi", href: "/saathi", dark: true },
+  { icon: "wallet", tag: "Students, gig & part-time · 18+", h: "Earn as a helper", d: "Aged 18 to 60? Help elders with visits, errands and phones, in the hours that suit you.", pts: ["Free to apply", "You keep 80% of each booking", "Interview, training and verification"], cta: "Register as a helper", href: "/saathi/helper", dark: false },
 ];
 const pricing = [
   { icon: "heart", h: "Free", d: "Mentor students, guide a neighbour or support a cause, simply for the joy of it." },
@@ -61,11 +62,12 @@ export default function Home() {
             <p className="eyebrow">A platform built for India’s retired</p>
             <h1 className="mt-4 text-[2.4rem] sm:text-5xl lg:text-[3.4rem] leading-[1.06]">Decades of experience.<br /><span className="text-saffron-600 italic">New opportunities.</span></h1>
             <p className="mt-5 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">List yourself for free. Advise businesses, mentor young people or help your community, free or paid, on your own terms.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/register" className="btn-primary !min-h-[52px] !px-7">List my expertise <Icon name="arrow" className="h-4 w-4" /></Link>
               <a href="#how" className="btn-outline !min-h-[52px] !px-7">How it works</a>
             </div>
-            <div className="mt-9 pt-7 border-t border-line grid grid-cols-3 gap-4 max-w-lg">
+            <p className="mt-3 text-[15px] text-slate-600">Not retired? <Link href="/saathi/helper" className="font-semibold text-navy-800 underline">Register as a helper (18+)</Link></p>
+            <div className="mt-4 pt-4 border-t border-line grid grid-cols-3 gap-4 max-w-lg">
               {[["₹0", "to register"], ["2 days", "to go live"], ["100%", "your choice"]].map(([n, l]) => (
                 <div key={l}><p className="font-serif text-2xl sm:text-3xl font-semibold text-navy-800">{n}</p><p className="text-sm text-slate-500 mt-0.5">{l}</p></div>
               ))}
@@ -97,11 +99,11 @@ export default function Home() {
 
       {/* TWO WAYS */}
       <section className="section container-x" aria-labelledby="ways">
-        <Head id="ways" eyebrow="What you can do" title="Two ways Anubhav works for you" sub="Use one, or both. Each is simple, private and free to join." />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <Head id="ways" eyebrow="What you can do" title="Three ways to be part of Anubhav" sub="For retired professionals, for families, and for those who want to earn. Each is simple, private and free to join." />
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {ways.map((x) => (
-            <article key={x.h} className={`rounded-2xl p-8 sm:p-10 flex flex-col border ${x.dark ? "bg-navy-800 border-navy-800 text-white" : "bg-white border-line shadow-hard-sm"}`}>
-              <div className="flex items-center justify-between gap-4">
+            <article key={x.h} className={`rounded-2xl p-8 flex flex-col border ${x.dark ? "bg-navy-800 border-navy-800 text-white" : "bg-white border-line shadow-hard-sm"}`}>
+              <div className="flex flex-col items-start gap-4">
                 <span className={`h-14 w-14 rounded-xl flex items-center justify-center ${x.dark ? "bg-white/10 text-gold-300" : "icon-tile"}`}><Icon name={x.icon} className="h-7 w-7" /></span>
                 <span className={`text-xs font-semibold uppercase tracking-[0.12em] ${x.dark ? "text-gold-300" : "text-saffron-600"}`}>{x.tag}</span>
               </div>

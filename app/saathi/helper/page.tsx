@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Become a helper | Anubhav Saathi", d
 const perks = [["clock", "Your hours", "Take bookings that fit around your studies or job."], ["wallet", "Fair pay", `You keep ${100 - PLATFORM_FEE_PCT}% of every booking. Our fee is shown openly.`], ["cap", "Free training", "We teach you how to assist elders safely and respectfully."], ["heart", "Real impact", "Make someone’s week easier and learn life lessons on the way."]];
 export default function Page() {
   return (<>
-    <PageHeader eyebrow="Anubhav Saathi" icon="users" title="Become a Saathi helper" sub="Earn for your time while helping senior citizens with hospital visits, errands, phone lessons and company." />
+    <PageHeader eyebrow="Anubhav Saathi" icon="users" title="Become a Saathi helper" sub="For students, gig workers and part-time workers aged 18 to 60. Earn for your time helping senior citizens with hospital visits, errands, phone lessons and company." />
     <section className="container-x py-14">
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line rounded-2xl overflow-hidden border border-line">{perks.map(([i, h, d]) => <div key={h} className="bg-white p-7"><span className="icon-tile h-12 w-12"><Icon name={i} className="h-6 w-6" /></span><h3 className="mt-5 text-lg">{h}</h3><p className="mt-1.5 text-slate-600">{d}</p></div>)}</div>
     </section>

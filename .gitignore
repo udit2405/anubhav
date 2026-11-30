@@ -9,3 +9,4 @@ npm-debug.log*
 
 # Private: contains experts phone/email. Only data/experts.json (public fields) is committed.
 data/experts.xlsx
+social/
