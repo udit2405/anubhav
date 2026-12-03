@@ -12,10 +12,11 @@ interface FormState {
   name: string; mobile: string; email: string; age: string; city: string; state: string;
   department: string; designation: string; lastPosted: string; yearsService: string; retirementYear: string; education: string;
   category: string; specializations: string[]; skills: string[]; summary: string;
+  helpWho: string[]; mentorTopics: string[];
   services: string[]; pricingModels: string[]; fee: string; feeNote: string; availability: string[]; languages: string[];
   consentTrue: boolean; consentPrivacy: boolean; consentNoEndorse: boolean;
 }
-const blank: FormState = { name: "", mobile: "", email: "", age: "", city: "", state: "", department: "", designation: "", lastPosted: "", yearsService: "", retirementYear: "", education: "", category: "", specializations: [], skills: [], summary: "", services: [], pricingModels: [], fee: "", feeNote: "", availability: [], languages: ["Hindi", "English"], consentTrue: false, consentPrivacy: false, consentNoEndorse: false };
+const blank: FormState = { name: "", mobile: "", email: "", age: "", city: "", state: "", department: "", designation: "", lastPosted: "", yearsService: "", retirementYear: "", education: "", category: "", specializations: [], skills: [], summary: "", helpWho: [], mentorTopics: [], services: [], pricingModels: [], fee: "", feeNote: "", availability: [], languages: ["Hindi", "English"], consentTrue: false, consentPrivacy: false, consentNoEndorse: false };
 const STEPS = ["About you", "Career", "Expertise", "Services & fees", "Review & send"];
 
 function validate(s: FormState, step: number): Record<string, string> {
@@ -67,6 +68,8 @@ Pricing: ${list(s.pricingModels)}
 Starting fee (Rs): ${s.fee || "-"} ${s.feeNote}
 Availability: ${list(s.availability)}
 Languages: ${list(s.languages)}
+Would like to help: ${list(s.helpWho) || "-"}
+Topics I can guide on: ${list(s.mentorTopics) || "-"}
 Summary: ${s.summary.trim()}
 Declarations accepted: information is true; independent professional, no department endorsement; privacy consent.
 (I will send my photograph and verification documents separately.)`;
@@ -82,7 +85,7 @@ export function ProfileForm() {
   useEffect(() => { try { const raw = sessionStorage.getItem(PREFILL_KEY); if (!raw) return; sessionStorage.removeItem(PREFILL_KEY); const p = JSON.parse(raw); setS((x) => ({ ...x, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== "" && !(Array.isArray(v) && !v.length))) })); setPrefilled(true); } catch {} }, []);
   const go = (n: number) => { setErrors({}); setStep(n); document.getElementById("form-top")?.scrollIntoView({ behavior: "smooth" }); };
   const next = () => { const e = validate(s, step); setErrors(e); if (Object.keys(e).length) { document.getElementById("form-top")?.scrollIntoView({ behavior: "smooth" }); return; } go(step + 1); };
-  const finish = () => { const e = validate(s, 4); setErrors(e); if (!Object.keys(e).length) { submitLead("expert", { name: s.name, phone: s.mobile, email: s.email, age: s.age, city: s.city, state: s.state, department: s.department, designation: s.designation, years_service: s.yearsService, retirement_year: s.retirementYear, category: s.category, specializations: s.specializations, skills: s.skills, services: s.services, pricing: s.pricingModels, fee: s.fee, availability: s.availability, summary: s.summary }); setDone(true); document.getElementById("form-top")?.scrollIntoView({ behavior: "smooth" }); } };
+  const finish = () => { const e = validate(s, 4); setErrors(e); if (!Object.keys(e).length) { submitLead("expert", { name: s.name, phone: s.mobile, email: s.email, age: s.age, city: s.city, state: s.state, department: s.department, designation: s.designation, years_service: s.yearsService, retirement_year: s.retirementYear, category: s.category, specializations: s.specializations, skills: s.skills, services: s.services, pricing: s.pricingModels, fee: s.fee, availability: s.availability, help_who: s.helpWho, mentor_topics: s.mentorTopics, summary: s.summary }); setDone(true); document.getElementById("form-top")?.scrollIntoView({ behavior: "smooth" }); } };
   const err = (k: string) => errors[k];
   const chk = "h-5 w-5 mt-1 accent-[#123C2D]";
 
@@ -146,12 +149,14 @@ export function ProfileForm() {
             <Field label="Fee note" htmlFor="f-feenote" hint="e.g. per hour, free for students"><input id="f-feenote" className="input" value={s.feeNote} onChange={(e) => set("feeNote", e.target.value)} /></Field>
           </div>
           <div><p className="label">Availability <span className="text-red-700">*</span></p><CheckGroup legend="Availability" options={AVAILABILITY} value={s.availability} onChange={(v) => set("availability", v)} />{err("availability") && <p role="alert" className="text-sm text-red-700 font-medium mt-2">{err("availability")}</p>}</div>
+          <div><p className="label">Who would you like to help?</p><p className="hint mb-2">Young people look for experts by who they are. Select all that apply.</p><CheckGroup legend="Who would you like to help" options={["College students", "Job seekers and freshers", "Startups and young founders", "Small businesses", "NGOs and community groups"]} value={s.helpWho} onChange={(v) => set("helpWho", v)} columns="sm:grid-cols-2" /></div>
+          <Field label="Topics you can guide on" htmlFor="f-topics" hint="Type a topic and press Add. For example “Preparing for a PSU interview” or “How to read a tender”."><TagInput id="f-topics" value={s.mentorTopics} onChange={(v) => set("mentorTopics", v)} placeholder="Add a topic" /></Field>
           <Field label="Languages you can work in" htmlFor="f-lang"><TagInput id="f-lang" value={s.languages} onChange={(v) => set("languages", v)} placeholder="e.g. Hindi, English, Marwari" /></Field>
         </>)}
         {step === 4 && (<>
           <h2 className="text-lg font-bold">Review and send</h2>
           <div className="rounded-xl bg-gold-50 border border-gold-300 p-5"><p className="font-semibold">Verified badge (optional)</p><p className="text-slate-700">After you send this form, reply with a clear <strong>photograph</strong> and, if you want a Verified badge, a photo or PDF of your <strong>retirement proof / experience certificate</strong>. Documents are used only for checking and are never published.</p></div>
-          <dl className="card p-5 grid sm:grid-cols-2 gap-3 text-sm">{[["Name", s.name], ["Location", `${s.city}, ${s.state}`], ["Department", s.department], ["Designation", s.designation], ["Experience", `${s.yearsService} years (retired ${s.retirementYear})`], ["Category", s.category], ["Specializations", s.specializations.join(", ")], ["Services", s.services.join(", ")], ["Pricing", `${s.pricingModels.join(", ")}${s.fee ? ` from ₹${s.fee}` : ""}`], ["Availability", s.availability.join(", ")]].map(([a, b]) => <div key={a}><dt className="text-sm text-slate-600">{a}</dt><dd className="font-semibold">{b}</dd></div>)}</dl>
+          <dl className="card p-5 grid sm:grid-cols-2 gap-3 text-sm">{[["Name", s.name], ["Location", `${s.city}, ${s.state}`], ["Department", s.department], ["Designation", s.designation], ["Experience", `${s.yearsService} years (retired ${s.retirementYear})`], ["Category", s.category], ["Specializations", s.specializations.join(", ")], ["Services", s.services.join(", ")], ["Would like to help", s.helpWho.join(", ") || "Anyone"], ["Topics", s.mentorTopics.join(", ") || "-"], ["Pricing", `${s.pricingModels.join(", ")}${s.fee ? ` from ₹${s.fee}` : ""}`], ["Availability", s.availability.join(", ")]].map(([a, b]) => <div key={a}><dt className="text-sm text-slate-600">{a}</dt><dd className="font-semibold">{b}</dd></div>)}</dl>
           <div className="space-y-3 rounded-xl border border-slate-300 p-5">
             <p className="font-semibold">Declarations <span className="text-red-700">*</span></p>
             {err("consent") && <p role="alert" className="text-sm text-red-700 font-medium">{err("consent")}</p>}
