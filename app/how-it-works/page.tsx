@@ -22,6 +22,7 @@ const faq = [
   ["Is it free for retired professionals?", "Yes. Registration and a basic profile are free, always. Optional paid extras (like a featured listing) may be offered later."],
   ["I am not retired. Can I join?", "Yes, as an Anubhav Saathi helper, if you are 18 to 60. Students, gig workers and part-time workers can apply. Expert profiles are for people with long professional experience."],
   ["I am under 18. Can I register?", "No. Helpers visit elders at home and must be 18 or older, with ID and police verification."],
+  ["Who will contact me?", "Students, job seekers, startups and small businesses who ask for guidance through Anubhav. We pass each request to you, and you choose whether to reply."],
   ["Do I have to charge money?", "No. You can offer free guidance, paid services or both, and change it any time."],
   ["Are phone numbers and emails public?", "No. They stay private. People contact experts through the Anubhav team, who connect them only with the expert’s consent."],
   ["What does “Verified” mean?", "Our team has checked the expert’s uploaded retirement or experience document. It does not mean endorsement by any government department."],
@@ -43,12 +44,13 @@ function Steps({ items }: { items: string[][] }) {
 const paths = [
   ["briefcase", "I am retired", "List your professional experience. Help free or paid.", "#retired", "See steps for experts"],
   ["users", "I want to earn as a helper", "Students, gig and part-time workers, aged 18 to 60.", "#helper", "See steps for helpers"],
+  ["compass", "I am young and need advice", "Students, job seekers and startups can ask a retired expert.", "/ask", "Ask an expert"],
   ["home", "I need help at home", "Book a verified helper for yourself or your parents.", "/saathi", "See Anubhav Saathi"],
 ];
 export default function Page() {
   return (<>
     <PageHeader eyebrow="Simple and free to join" title="How It Works" sub="Choose who you are. Retired professionals, young helpers and families each have their own simple path." icon="compass" />
-    <div className="container-x pt-12 grid gap-5 md:grid-cols-3">
+    <div className="container-x pt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
       {paths.map(([i, h, d, href, cta]) => (
         <Link key={h} href={href} className="card p-6 flex flex-col hover:border-navy-800 transition-colors">
           <span className="icon-tile h-12 w-12"><Icon name={i} className="h-6 w-6" /></span>

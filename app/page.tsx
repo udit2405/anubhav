@@ -38,7 +38,8 @@ const faq = [
   ["Who can see my phone number?", "Nobody on the website. Clients write to the Anubhav team and we connect you only when you agree."],
   ["I was not in government service. Can I join?", "Yes. Anyone with real professional experience can register: engineers, bankers, doctors, teachers, officers, scientists, accountants and more."],
   ["I do not use computers much. Can I still list myself?", "Yes. Request a call back, or call us, and we will fill in the form with you over the phone."],
-  ["Will people really contact me?", "We are building Anubhav now, and our first experts are the founding members. Your profile is published for free, and people who need your skills can ask for you through Anubhav. You always choose whether to reply."],
+  ["Who will contact me?", "Mostly students, job seekers, startups and small businesses who want guidance from experienced people. They send a request through Anubhav, and we pass it to you."],
+  ["Will people really contact me?", "We are building Anubhav now, and our first experts are the founding members. Your profile is published for free, and young people can ask for experts through Anubhav. We cannot promise how many requests you will get. You always choose whether to reply."],
 ];
 
 function Head({ eyebrow, title, sub, id, light, center }: { eyebrow: string; title: string; sub?: string; id: string; light?: boolean; center?: boolean }) {
@@ -61,7 +62,7 @@ export default function Home() {
           <div>
             <p className="eyebrow">A platform built for India’s retired</p>
             <h1 className="mt-4 text-[2.4rem] sm:text-5xl lg:text-[3.4rem] leading-[1.06]">Decades of experience.<br /><span className="text-saffron-600 italic">New opportunities.</span></h1>
-            <p className="mt-5 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">List yourself for free. Advise businesses, mentor young people or help your community, free or paid, on your own terms.</p>
+            <p className="mt-5 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">List yourself for free, so students, startups and young professionals can reach you and learn from your experience. Free or paid, on your own terms.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/register" className="btn-primary !min-h-[52px] !px-7">List my expertise <Icon name="arrow" className="h-4 w-4" /></Link>
               <a href="#how" className="btn-outline !min-h-[52px] !px-7">How it works</a>
@@ -120,8 +121,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* HOW YOUNG PEOPLE REACH YOU */}
+      <section className="section bg-white border-y border-line" aria-labelledby="reach"><div className="container-x">
+        <Head id="reach" eyebrow="Be found" title="How young people reach you" sub="Once you list yourself, students, job seekers, startups and small businesses can ask for your help through Anubhav." />
+        <div className="mt-12 grid lg:grid-cols-[1.1fr_1fr] gap-10 items-start">
+          <ol className="space-y-5">
+            {[["form", "You list yourself", "A free profile with your career, skills and whether you help free or paid. Your phone number is never shown."], ["search", "A young person asks", "They describe what they need: career advice, a startup problem, interview practice, a project review."], ["users", "We introduce, you decide", "We pass the request to you. You say yes or no, and agree any fee directly. Your number is shared only if you agree."]].map(([i, h, d], k) => (
+              <li key={h} className="flex gap-5"><span className="h-12 w-12 shrink-0 rounded-full bg-navy-800 text-gold-300 flex items-center justify-center"><Icon name={i} className="h-5 w-5" /></span><div><p className="font-serif text-xs font-semibold text-slate-400 tracking-wider">STEP {String(k + 1).padStart(2, "0")}</p><h3 className="text-xl">{h}</h3><p className="mt-1 text-slate-600">{d}</p></div></li>
+            ))}
+          </ol>
+          <div className="grid grid-cols-2 gap-px bg-line rounded-2xl overflow-hidden border border-line">
+            {[["cap", "Students", "“How do I prepare for a PSU job?”"], ["compass", "Job seekers", "“Mock interview with someone who has hired.”"], ["briefcase", "Startups", "“Review our finance and compliance.”"], ["file", "Small businesses", "“Help with tender and bank paperwork.”"]].map(([i, h, d]) => (
+              <div key={h} className="bg-white p-6"><Icon name={i} className="h-6 w-6 text-navy-700" /><p className="mt-3 font-semibold">{h}</p><p className="mt-1 text-sm text-slate-600">{d}</p></div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-10 flex flex-wrap gap-3"><Link href="/register" className="btn-primary">List my expertise <Icon name="arrow" className="h-4 w-4" /></Link><Link href="/ask" className="btn-outline">Young and need advice? Ask an expert</Link></div>
+      </div></section>
+
       {/* FREE OR PAID */}
-      <section className="section bg-white border-y border-line" aria-labelledby="fp"><div className="container-x">
+      <section className="section border-b border-line" aria-labelledby="fp"><div className="container-x">
         <Head id="fp" eyebrow="Your terms" title="Free or paid. You choose." sub="Every expert decides how they want to help, and can change it at any time. There is no minimum commitment." />
         <div className="mt-12 grid sm:grid-cols-3 gap-px bg-line rounded-2xl overflow-hidden border border-line">
           {pricing.map((x) => (
